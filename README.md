@@ -1,6 +1,6 @@
 # Guestara Occupancy Dashboard
 
-This is my submission for the Guestara frontend intern assignment. It's a hotel booking calendar that shows occupancy as a heatmap — so the front desk can see at a glance how full the hotel is on any given day.
+This is my submission for the Guestara frontend intern assignment. It's a hotel booking calendar that shows occupancy as an interactive heatmap — so the front desk can see at a glance how full the hotel is on any given day.
 
 ## How to run it
 
@@ -11,18 +11,30 @@ npm install
 npm run dev
 ```
 
-That's it. Open http://localhost:5173 in your browser.
+Open http://localhost:5173 in your browser.
 
 ## What I built
 
-The calendar shows one month at a time. Each day cell is color coded — light blue means the hotel is mostly empty, orange means it's filling up, and red means it's nearly or fully booked. The number on each cell (like 7/10) tells you exactly how many of the 10 rooms are occupied that night.
+### Core features
+- **Month-view heatmap calendar** — each day cell is color-coded by occupancy (light blue → amber → red). The number on each cell (like 7/10) shows exactly how many of the 10 rooms are occupied that night.
+- **Drag-to-select** — click and drag across days to select a date range. Works forward and backward, and across month boundaries onto the dimmed prev/next month days.
+- **Booking detail panel** — shows all overlapping bookings for the selected range with guest name, room, dates, nights, status, source, and total amount. Includes sorting by check-in date, guest name, or room number.
+- **Month navigation** — Previous, Next, and Today buttons.
 
-You can click any day to see which guests are staying that night, or click and drag across multiple days to see all overlapping bookings in that range. Dragging works in both directions.
-
-The stats strip at the top updates based on the current month and any filters you apply — it shows total revenue, average occupancy, number of bookings, longest stay, and the most popular room type.
-
-Filters let you narrow down by room type, booking status, or booking source. The heatmap updates accordingly.
+### Open-scope features
+- **Filtering** — narrow down by room type, booking status, or booking source. All views update accordingly. Options are derived dynamically from the data.
+- **Stats strip** — month-level metrics: total revenue, average occupancy, total bookings, longest stay, and most-booked room type.
+- **Guest search** — type a guest name to highlight their booking dates on the calendar with an amber outline, and filter the booking panel to matching guests.
+- **CSV export** — download bookings in the selected date range as a CSV file.
+- **Hover tooltips** — each day shows exact occupancy on hover with an animated tooltip.
 
 ## Tech used
 
-React, Vite, date-fns. No calendar libraries — all the date logic is written from scratch.
+React 19, Vite, no calendar libraries. All date logic is written from scratch using native Date objects (timezone-safe — no `toISOString()` for date comparisons). No date manipulation libraries used.
+
+## Architecture
+
+- **`utils/dateUtils.js`** — pure functions for date formatting, occupancy calculation, heatmap colors
+- **`hooks/useBookings.js`** — data fetching with loading/error states
+- **`hooks/useOccupancyMap.js`** — memoized occupancy computation shared between Calendar and StatsStrip
+- **`components/`** — Calendar, BookingPanel, StatsStrip, SearchBar, ExportButton
