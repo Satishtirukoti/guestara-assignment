@@ -1,0 +1,383 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+}
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.5rem;
+  background: #1e293b;
+  color: white;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.header-left h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+}
+.header-subtitle {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+}
+.filters select {
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #334155;
+  color: white;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.stats-strip {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 100px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-bottom: 0.15rem;
+}
+.stat-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.main-content {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  flex: 1;
+  align-items: flex-start;
+}
+.calendar-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  flex-shrink: 0;
+}
+.month-nav h2 {
+  flex: 1;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.month-nav button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #1e293b;
+  color: white;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background 0.15s;
+}
+.month-nav button:hover {
+  background: #334155;
+}
+
+.calendar {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  user-select: none;
+  flex: 1;
+}
+
+.calendar-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.day-name {
+  text-align: center;
+  padding: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.day-cell {
+  border: 0.5px solid #e2e8f0;
+  padding: 0.3rem;
+  min-height: 55px;
+  cursor: pointer;
+  transition: filter 0.1s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.day-cell:hover {
+  filter: brightness(0.93);
+}
+.day-cell.other-month {
+  opacity: 0.35;
+}
+
+.day-cell.selected {
+  background: #3b82f6 !important;
+  color: white;
+}
+
+.day-cell.today .day-number {
+  background: #1e293b;
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.day-number {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.occupancy-count {
+  font-size: 0.65rem;
+  color: #475569;
+  align-self: flex-end;
+}
+.day-cell.selected .occupancy-count {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #e2e8f0;
+}
+
+.booking-panel {
+  width: 300px;
+  flex-shrink: 0;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-panel.empty {
+  justify-content: center;
+  align-items: center;
+}
+
+.panel-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.panel-header h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.booking-count {
+  font-size: 0.7rem;
+  background: #f1f5f9;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  color: #64748b;
+}
+
+.panel-empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: #94a3b8;
+}
+.empty-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.bookings-list {
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.booking-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+
+.booking-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.guest-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.booking-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.booking-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+.detail-label {
+  color: #64748b;
+}
+.detail-value {
+  font-weight: 500;
+}
+
+.loading-screen,
+.error-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 1rem;
+  color: #64748b;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-screen button {
+  padding: 0.5rem 1.5rem;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.day-cell {
+  position: relative;
+}
+
+.tooltip {
+  display: none;
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: white;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.day-cell:hover .tooltip {
+  display: block;
+}
