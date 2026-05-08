@@ -16,11 +16,17 @@ export default function ExportButton({ bookings, selection }) {
     if (overlapping.length === 0) return;
 
     const headers = ['ID', 'Guest Name', 'Room', 'Room Type', 'Check-in', 'Check-out', 'Nights', 'Status', 'Source', 'Rate/Night', 'Total'];
-    const rows = overlapping.map((b) => [
-      b.id, b.guestName, b.roomNumber, b.roomType,
-      b.checkIn, b.checkOut, b.nights, b.status,
-      b.source, b.ratePerNight, b.totalAmount,
-    ]);
+    const rows = overlapping.map((b) => {
+      const nights = Math.round(
+        (new Date(b.checkOut + 'T00:00:00') - new Date(b.checkIn + 'T00:00:00')) / 86400000
+      );
+      const ratePerNight = nights > 0 ? Math.round(b.totalAmount / nights) : 0;
+      return [
+        b.id, b.guestName, b.roomNumber, b.roomType,
+        b.checkIn, b.checkOut, nights, b.status,
+        b.source, ratePerNight, b.totalAmount,
+      ];
+    });
 
     const csv = [headers, ...rows].map((r) => r.map((v) => `"${v}"`).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

@@ -1,8 +1,5 @@
-/**
- * Timezone-safe YYYY-MM-DD formatter.
- * Using toISOString() converts to UTC which shifts dates in IST (UTC+5:30).
- * This uses local date components instead.
- */
+export const TOTAL_ROOMS = 10;
+
 export function toDateString(date) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -15,7 +12,7 @@ export function isSameDay(a, b) {
     a.getFullYear() === b.getFullYear() &&
     a.getMonth() === b.getMonth() &&
     a.getDate() === b.getDate()
-  );
+  );c
 }
 
 export function isInRange(date, selection) {
@@ -26,20 +23,12 @@ export function isInRange(date, selection) {
   return t >= s.getTime() && t <= e.getTime();
 }
 
-/**
- * Normalize selection so start <= end regardless of drag direction.
- */
 export function normalizeSelection(selection) {
   if (!selection) return null;
   if (selection.start <= selection.end) return { start: selection.start, end: selection.end };
   return { start: selection.end, end: selection.start };
 }
 
-/**
- * Generate the 42-cell grid (6 rows × 7 cols) for a given month.
- * Includes trailing days from prev month and leading days from next month.
- * Week starts on Sunday.
- */
 export function getMonthDays(year, month) {
   const firstDay = new Date(year, month, 1);
   const lastDay = new Date(year, month + 1, 0);
@@ -59,10 +48,6 @@ export function getMonthDays(year, month) {
   return days;
 }
 
-/**
- * 5-step heatmap color scale.
- * Gradient: empty → sky blue → amber → orange → red
- */
 export function getOccupancyColor(occupied, total) {
   if (total === 0) return '#f1f5f9';
   const ratio = occupied / total;

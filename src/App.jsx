@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useBookings } from './hooks/useBookings';
 import { useOccupancyMap } from './hooks/useOccupancyMap';
-import { toDateString, getOccupancyColor } from './utils/dateUtils';
+import { toDateString, getOccupancyColor, TOTAL_ROOMS } from './utils/dateUtils';
 import Calendar from './components/Calendar';
 import BookingPanel from './components/BookingPanel';
 import StatsStrip from './components/StatsStrip';
@@ -148,7 +148,7 @@ export default function App() {
               <span>Occupancy:</span>
               {[0, 2, 4, 6, 8, 10].map((n) => (
                 <div key={n} className="legend-item">
-                  <div className="legend-swatch" style={{ background: getOccupancyColor(n, 10) }} />
+                  <div className="legend-swatch" style={{ background: getOccupancyColor(n, TOTAL_ROOMS) }} />
                   <span>{n}</span>
                 </div>
               ))}

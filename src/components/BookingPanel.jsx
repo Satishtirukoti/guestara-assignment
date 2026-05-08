@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { toDateString, normalizeSelection } from '../utils/dateUtils';
 
 const STATUS_COLORS = {
   confirmed: '#16a34a',
-  'checked-in': '#3b82f6',
-  'checked-out': '#6b7280',
+  checked_in: '#3b82f6',
+  checked_out: '#6b7280',
   cancelled: '#ef4444',
 };
 
@@ -17,7 +17,7 @@ function formatDate(str) {
  * Side panel showing bookings that overlap the selected date range.
  * Supports sorting and search term filtering.
  */
-export default function BookingPanel({ bookings, selection, searchTerm }) {
+export default memo(function BookingPanel({ bookings, selection, searchTerm }) {
   const [sortBy, setSortBy] = useState('checkIn');
 
   if (!selection) {
@@ -47,7 +47,7 @@ export default function BookingPanel({ bookings, selection, searchTerm }) {
   const sorted = [...overlapping].sort((a, b) => {
     if (sortBy === 'checkIn') return a.checkIn.localeCompare(b.checkIn);
     if (sortBy === 'guest') return a.guestName.localeCompare(b.guestName);
-    if (sortBy === 'room') return a.roomNumber - b.roomNumber;
+    if (sortBy === 'room') return String(a.roomNumber).localeCompare(String(b.roomNumber));
     return 0;
   });
 
@@ -109,7 +109,7 @@ export default function BookingPanel({ bookings, selection, searchTerm }) {
                 </div>
                 <div className="detail-row">
                   <span className="detail-label">Nights</span>
-                  <span className="detail-value">{b.nights}</span>
+                  <span className="detail-value">{Math.round((new Date(b.checkOut + 'T00:00:00') - new Date(b.checkIn + 'T00:00:00')) / 86400000)}</span>
                 </div>
                 <div className="detail-row">
                   <span className="detail-label">Source</span>
@@ -126,4 +126,4 @@ export default function BookingPanel({ bookings, selection, searchTerm }) {
       )}
     </div>
   );
-}
+});

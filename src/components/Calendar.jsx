@@ -1,5 +1,5 @@
-import { useState, useRef, useCallback } from 'react';
-import { getMonthDays, toDateString, isSameDay, isInRange, getOccupancyColor } from '../utils/dateUtils';
+import { useState, useRef, useCallback, useMemo, memo } from 'react';
+import { getMonthDays, toDateString, isSameDay, isInRange, getOccupancyColor, TOTAL_ROOMS } from '../utils/dateUtils';
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -14,13 +14,13 @@ const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
  *  - setSelection: function to update selection
  *  - highlightedDates: Set<dateString> | null — dates matching a search query
  */
-export default function Calendar({ currentDate, occupancyMap, selection, setSelection, highlightedDates }) {
+export default memo(function Calendar({ currentDate, occupancyMap, selection, setSelection, highlightedDates }) {
   const [dragStart, setDragStart] = useState(null);
   const isDragging = useRef(false);
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
-  const days = getMonthDays(year, month);
+  const days = useMemo(() => getMonthDays(year, month), [year, month]);
   const today = new Date();
 
   const handleMouseDown = useCallback((date) => {
@@ -47,10 +47,10 @@ export default function Calendar({ currentDate, occupancyMap, selection, setSele
         ))}
       </div>
       <div className="calendar-grid">
-        {days.map(({ date, isCurrentMonth }, i) => {
+        {days.map(({ date, isCurrentMonth }) => {
           const dateStr = toDateString(date);
           const occupied = occupancyMap.get(dateStr) ?? 0;
-          const color = getOccupancyColor(occupied, 10);
+          const color = getOccupancyColor(occupied, TOTAL_ROOMS);
           const selected = isInRange(date, selection);
           const isToday = isSameDay(date, today);
           const isHighlighted = highlightedDates?.has(dateStr);
@@ -65,16 +65,16 @@ export default function Calendar({ currentDate, occupancyMap, selection, setSele
 
           return (
             <div
-              key={i}
+              key={dateStr}
               className={classes}
               style={{ background: selected ? undefined : color }}
               onMouseDown={() => handleMouseDown(date)}
               onMouseEnter={() => handleMouseEnter(date)}
             >
               <span className="day-number">{date.getDate()}</span>
-              <div className="tooltip">{occupied} of 10 rooms occupied</div>
+              <div className="tooltip">{occupied} of {TOTAL_ROOMS} rooms occupied</div>
               {isCurrentMonth && (
-                <span className="occupancy-count">{occupied}/10</span>
+                <span className="occupancy-count">{occupied}/{TOTAL_ROOMS}</span>
               )}
             </div>
           );
@@ -82,4 +82,4 @@ export default function Calendar({ currentDate, occupancyMap, selection, setSele
       </div>
     </div>
   );
-}
+});
